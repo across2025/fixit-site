@@ -1,14 +1,14 @@
-description = "This is my new Hugo FixIt site"
-keywords = ["Hugo", "FixIt"]
+description = "每日精选 NYT The Daily 与 Washington Post The 7 的中英双语要点、关键原话与官方音频"
+keywords = ["The Daily", "The 7", "双语新闻", "播客"]
 
 [author]
-name = "Lruihao"
+name = "across2025"
 email = ""
-link = "https://github.com/Lruihao"
-avatar = "https://lruihao.cn/images/avatar.jpg"
+link = "https://across2025.de5.net/"
+avatar = ""
 
 [app]
-title = "Hugo FixIt Blog"
+title = "Across 新闻双语播客"
 
 [header]
 

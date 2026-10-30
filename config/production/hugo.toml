@@ -1,5 +1,5 @@
-title = "Hugo FixIt Blog"
-baseURL = "https://hugo-fixit.github.io/hugo-fixit-starter1/"
+title = "Across 新闻双语播客"
+baseURL = "https://across2025.de5.net/"
 theme = [
   "FixIt",
   "shortcode-docs-bookmark"
