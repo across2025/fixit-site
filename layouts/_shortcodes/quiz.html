@@ -1,0 +1,35 @@
+{{- $q := .Page.Params.quiz -}}
+{{- with $q -}}
+<div class="hx-quiz" data-quiz>
+<h2 id="quiz">🧠 答题挑战 Quiz</h2>
+<p class="hx-quiz-intro">听完音频后试试看 · Test yourself after listening</p>
+{{- range $i, $item := . }}
+<div class="hx-q" data-answer="{{ $item.answer }}">
+  <p class="hx-q-title"><strong>{{ add $i 1 }}. {{ $item.q_zh }}</strong><br><span class="hx-en">{{ $item.q_en }}</span></p>
+  <div class="hx-opts">
+  {{- range $j, $o := $item.options }}
+    <button type="button" class="hx-opt" data-idx="{{ $j }}">{{ index (slice "A" "B" "C" "D") $j }}. {{ $o }}</button>
+  {{- end }}
+  </div>
+  <p class="hx-exp" hidden>{{ $item.explain_zh }}<br><span class="hx-en">{{ $item.explain_en }}</span></p>
+</div>
+{{- end }}
+<p class="hx-score" hidden></p>
+</div>
+<style>
+.hx-quiz{margin:2rem 0;padding:1rem 1.2rem;border:1px solid rgba(127,127,127,.3);border-radius:10px}
+.hx-q{margin:1.2rem 0}.hx-en{opacity:.75;font-size:.92em}
+.hx-opts{display:flex;flex-direction:column;gap:.4rem;margin:.5rem 0}
+.hx-opt{text-align:left;padding:.5rem .75rem;border:1px solid rgba(127,127,127,.4);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.hx-opt:hover{border-color:#2d96bd}.hx-opt.ok{background:rgba(46,160,67,.18);border-color:#2ea043}.hx-opt.bad{background:rgba(218,54,51,.15);border-color:#da3633}
+.hx-opt:disabled{cursor:default}.hx-exp{padding:.5rem .75rem;border-left:3px solid #2d96bd;font-size:.95em}
+.hx-score{font-weight:700;font-size:1.1em}
+</style>
+<script>
+(function(){document.querySelectorAll('[data-quiz]').forEach(function(z){var qs=z.querySelectorAll('.hx-q'),done=0,right=0;
+qs.forEach(function(q){var a=+q.dataset.answer;q.querySelectorAll('.hx-opt').forEach(function(b){b.addEventListener('click',function(){
+var i=+b.dataset.idx;q.querySelectorAll('.hx-opt').forEach(function(x){x.disabled=true;if(+x.dataset.idx===a)x.classList.add('ok')});
+if(i!==a)b.classList.add('bad');else right++;done++;q.querySelector('.hx-exp').hidden=false;
+if(done===qs.length){var s=z.querySelector('.hx-score');s.hidden=false;s.textContent='得分 Score: '+right+' / '+qs.length;}});});});});})();
+</script>
+{{- end -}}
