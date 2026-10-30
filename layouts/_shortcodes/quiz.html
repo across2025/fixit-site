@@ -1,6 +1,6 @@
 {{- $q := .Page.Params.quiz -}}
 {{- with $q -}}
-<div class="hx-quiz" data-quiz>
+<div class="hx-quiz" data-quiz data-post="{{ $.Page.RelPermalink }}" data-title="{{ $.Page.Title }}">
 <h2 id="quiz">🧠 答题挑战 Quiz</h2>
 <p class="hx-quiz-intro">听完音频后试试看 · Test yourself after listening</p>
 {{- range $i, $item := . }}
@@ -15,7 +15,9 @@
 </div>
 {{- end }}
 <p class="hx-score" hidden></p>
+<p class="hx-save"></p>
 </div>
+<script src="/js/hx-auth.js"></script>
 <style>
 .hx-quiz{margin:2rem 0;padding:1rem 1.2rem;border:1px solid rgba(127,127,127,.3);border-radius:10px}
 .hx-q{margin:1.2rem 0}.hx-en{opacity:.75;font-size:.92em}
@@ -26,10 +28,14 @@
 .hx-score{font-weight:700;font-size:1.1em}
 </style>
 <script>
-(function(){document.querySelectorAll('[data-quiz]').forEach(function(z){var qs=z.querySelectorAll('.hx-q'),done=0,right=0;
+function hxSave(z,score,total,picks){var m=z.querySelector('.hx-save');if(!window.hxAuth)return;
+if(!hxAuth.user()){m.innerHTML='<a href="/account/">登录 / 注册</a> 后可保存成绩 · <a href="/account/">Sign in</a> to save your score';return;}
+m.textContent='保存中… Saving…';
+hxAuth.saveAttempt({post:z.dataset.post,title:z.dataset.title,score:score,total:total,answers:picks}).then(function(){m.innerHTML='✅ 成绩已保存 Score saved · <a href="/account/">我的成绩 My scores</a>';},function(e){m.innerHTML=/登录|sign/i.test(e.message)?'登录已过期，请<a href="/account/">重新登录</a> · Session expired':'保存失败 Save failed: '+e.message;});}
+(function(){document.querySelectorAll('[data-quiz]').forEach(function(z){var qs=z.querySelectorAll('.hx-q'),done=0,right=0,picks=[];
 qs.forEach(function(q){var a=+q.dataset.answer;q.querySelectorAll('.hx-opt').forEach(function(b){b.addEventListener('click',function(){
-var i=+b.dataset.idx;q.querySelectorAll('.hx-opt').forEach(function(x){x.disabled=true;if(+x.dataset.idx===a)x.classList.add('ok')});
+var i=+b.dataset.idx;picks.push(i);q.querySelectorAll('.hx-opt').forEach(function(x){x.disabled=true;if(+x.dataset.idx===a)x.classList.add('ok')});
 if(i!==a)b.classList.add('bad');else right++;done++;q.querySelector('.hx-exp').hidden=false;
-if(done===qs.length){var s=z.querySelector('.hx-score');s.hidden=false;s.textContent='得分 Score: '+right+' / '+qs.length;}});});});});})();
+if(done===qs.length){var s=z.querySelector('.hx-score');s.hidden=false;s.textContent='得分 Score: '+right+' / '+qs.length;hxSave(z,right,qs.length,picks);}});});});});})();
 </script>
 {{- end -}}

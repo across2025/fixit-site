@@ -1,0 +1,54 @@
+<div id="hx-account">
+  <div id="hx-auth-forms" hidden>
+    <div class="hx-tabs"><button type="button" data-tab="login" class="on">登录 Sign in</button><button type="button" data-tab="register">注册 Register</button></div>
+    <form id="hx-login" class="hx-form">
+      <label>邮箱 Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>密码 Password<input type="password" name="password" required autocomplete="current-password"></label>
+      <button type="submit">登录 Sign in</button>
+    </form>
+    <form id="hx-register" class="hx-form" hidden>
+      <label>昵称 Display name（排行榜显示）<input type="text" name="name" maxlength="30" required></label>
+      <label>邮箱 Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>密码 Password（至少 6 位）<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
+      <button type="submit">注册 Register</button>
+    </form>
+    <p class="hx-msg" id="hx-msg"></p>
+  </div>
+  <div id="hx-dash" hidden>
+    <p>👋 <strong id="hx-name"></strong>（<span id="hx-email"></span>） <button type="button" id="hx-logout" class="hx-link">退出 Sign out</button></p>
+    <p id="hx-stats"></p>
+    <h2 id="my-scores">我的成绩 My Scores</h2>
+    <div id="hx-attempts">加载中… Loading…</div>
+  </div>
+  <h2 id="leaderboard">🏆 排行榜 Leaderboard</h2>
+  <p class="hx-note">按每篇最高分累计 · Sum of best score per post</p>
+  <div id="hx-board">加载中… Loading…</div>
+</div>
+<style>
+#hx-account .hx-tabs{display:flex;gap:.5rem;margin-bottom:1rem}
+#hx-account .hx-tabs button,#hx-account .hx-form button{padding:.45rem 1rem;border:1px solid rgba(127,127,127,.4);border-radius:8px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+#hx-account .hx-tabs button.on,#hx-account .hx-form button{background:#2d96bd;color:#fff;border-color:#2d96bd}
+#hx-account .hx-form{display:flex;flex-direction:column;gap:.7rem;max-width:360px}
+#hx-account .hx-form label{display:flex;flex-direction:column;gap:.25rem;font-size:.95em}
+#hx-account .hx-form input{padding:.45rem .6rem;border:1px solid rgba(127,127,127,.4);border-radius:6px;background:transparent;color:inherit;font:inherit}
+#hx-account .hx-msg{color:#da3633}#hx-account .hx-link{border:none;background:none;color:#2d96bd;cursor:pointer;font:inherit}
+#hx-account table{width:100%;border-collapse:collapse}#hx-account td,#hx-account th{padding:.35rem .5rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
+#hx-account .hx-note{opacity:.7;font-size:.9em}
+</style>
+<script src="/js/hx-auth.js"></script>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function board(){hxAuth.leaderboard().then(function(d){var r=d.leaderboard||[];$('hx-board').innerHTML=r.length?'<table><tr><th>#</th><th>昵称 Name</th><th>积分 Points</th><th>篇数 Posts</th></tr>'+r.map(function(x,i){return'<tr><td>'+(i+1)+'</td><td>'+esc(x.name)+'</td><td>'+x.points+'</td><td>'+x.posts+'</td></tr>'}).join('')+'</table>':'还没有成绩，快来做第一个！No scores yet.'},function(e){$('hx-board').textContent='加载失败 '+e.message})}
+function show(){var u=hxAuth.user();$('hx-auth-forms').hidden=!!u;$('hx-dash').hidden=!u;if(!u)return;
+$('hx-name').textContent=u.name;$('hx-email').textContent=u.email;
+hxAuth.me().then(function(d){var s=d.stats;$('hx-stats').textContent='已答 '+s.attempts+' 次 · 总得分 '+s.points+' / '+s.possible+(s.possible?'（正确率 '+Math.round(100*s.points/s.possible)+'%）':'')+' · Attempts '+s.attempts},function(){if(!hxAuth.user())show()});
+hxAuth.attempts().then(function(d){var r=d.attempts||[];$('hx-attempts').innerHTML=r.length?'<table><tr><th>时间 (UTC)</th><th>文章 Post</th><th>得分 Score</th></tr>'+r.map(function(x){return'<tr><td>'+esc(x.created_at.slice(0,16))+'</td><td><a href="'+esc(x.post)+'">'+esc((x.title||x.post).split(' | ')[0])+'</a></td><td>'+x.score+' / '+x.total+'</td></tr>'}).join('')+'</table>':'还没有答题记录，去任意一篇文章末尾答题吧。No attempts yet.'},function(e){$('hx-attempts').textContent=e.message})}
+document.querySelectorAll('#hx-account [data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#hx-account [data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});$('hx-login').hidden=b.dataset.tab!=='login';$('hx-register').hidden=b.dataset.tab!=='register';$('hx-msg').textContent=''}});
+$('hx-login').onsubmit=function(e){e.preventDefault();var f=e.target;$('hx-msg').textContent='';hxAuth.login(f.email.value,f.password.value).then(function(){show()},function(er){$('hx-msg').textContent=er.message})};
+$('hx-register').onsubmit=function(e){e.preventDefault();var f=e.target;$('hx-msg').textContent='';hxAuth.register(f.email.value,f.password.value,f.name.value).then(function(){show();board()},function(er){$('hx-msg').textContent=er.message})};
+$('hx-logout').onclick=function(){hxAuth.logout().then(show)};
+show();board();
+})();
+</script>
