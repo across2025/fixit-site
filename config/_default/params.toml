@@ -1046,7 +1046,7 @@ orderby = "name"
 
 # Home page profile.
 [home.profile]
-enable = false
+enable = true
 # Whether to show profile and content only in the first home page.
 only_first_page = false
 # Gravatar email for preferred avatar in home page.
@@ -1056,9 +1056,9 @@ avatar_url = ""
 # Identifier of avatar menu link.
 avatar_menu = ""
 # Title shown in home page (HTML format is supported).
-title = ""
+title = "Across 新闻双语播客"
 # Subtitle shown in home page (HTML format is supported).
-subtitle = ""
+subtitle = "每日精选 NYT The Daily 与 Washington Post The 7：中英双语要点 · 关键原话 · 官方音频"
 # Whether to use typeit animation for subtitle.
 typeit = true
 # Whether to show social links.

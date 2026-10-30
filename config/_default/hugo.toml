@@ -4,9 +4,9 @@
 # -------------------------------------------------------------------------------------
 
 # Website title.
-title = ""
+title = "Across 新闻双语播客"
 # Hostname (and path) to the root.
-baseURL = "http://localhost:1313"
+baseURL = "https://across2025.de5.net/"
 # Theme list.
 # Enable in your site config file.
 # theme = ["FixIt"]
