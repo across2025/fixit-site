@@ -6,7 +6,7 @@
 # Website title.
 title = "Across 新闻双语播客"
 # Hostname (and path) to the root.
-baseURL = "https://across2025.de5.net/"
+baseURL = "https://goacross.ggff.net/"
 # Theme list.
 # Enable in your site config file.
 # theme = ["FixIt"]

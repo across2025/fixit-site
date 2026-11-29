@@ -1,6 +1,6 @@
 (function(){
   if (window.hxAuth) return;
-  var API = (window.HX_API || 'https://api.across2025.de5.net').replace(/\/$/,'');
+  var API = (window.HX_API || 'https://api.goacross.ggff.net').replace(/\/$/,'');
   var K = 'hx_token', KU = 'hx_user';
   function tok(){ try{return localStorage.getItem(K);}catch(e){return null;} }
   function call(path, opt){
