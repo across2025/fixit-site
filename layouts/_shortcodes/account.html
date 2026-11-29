@@ -12,6 +12,7 @@
       <label>密码 Password（至少 6 位）<input type="password" name="password" minlength="6" required autocomplete="new-password"></label>
       <button type="submit">注册 Register</button>
     </form>
+    <p><button type="button" id="hx-linkedin" class="hx-li">使用领英登录 Sign in with LinkedIn</button></p>
     <p class="hx-msg" id="hx-msg"></p>
   </div>
   <div id="hx-dash" hidden>
@@ -33,6 +34,7 @@
 #hx-account .hx-form input{padding:.45rem .6rem;border:1px solid rgba(127,127,127,.4);border-radius:6px;background:transparent;color:inherit;font:inherit}
 #hx-account .hx-msg{color:#da3633}#hx-account .hx-link{border:none;background:none;color:#2d96bd;cursor:pointer;font:inherit}
 #hx-account table{width:100%;border-collapse:collapse}#hx-account td,#hx-account th{padding:.35rem .5rem;border-bottom:1px solid rgba(127,127,127,.25);text-align:left}
+#hx-account .hx-li{padding:.5rem 1rem;border:none;border-radius:8px;background:#0a66c2;color:#fff;cursor:pointer;font:inherit}
 #hx-account .hx-note{opacity:.7;font-size:.9em}
 </style>
 <script src="/js/hx-auth.js"></script>
@@ -48,6 +50,8 @@ hxAuth.attempts().then(function(d){var r=d.attempts||[];$('hx-attempts').innerHT
 document.querySelectorAll('#hx-account [data-tab]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#hx-account [data-tab]').forEach(function(x){x.classList.toggle('on',x===b)});$('hx-login').hidden=b.dataset.tab!=='login';$('hx-register').hidden=b.dataset.tab!=='register';$('hx-msg').textContent=''}});
 $('hx-login').onsubmit=function(e){e.preventDefault();var f=e.target;$('hx-msg').textContent='';hxAuth.login(f.email.value,f.password.value).then(function(){show()},function(er){$('hx-msg').textContent=er.message})};
 $('hx-register').onsubmit=function(e){e.preventDefault();var f=e.target;$('hx-msg').textContent='';hxAuth.register(f.email.value,f.password.value,f.name.value).then(function(){show();board()},function(er){$('hx-msg').textContent=er.message})};
+$('hx-linkedin').onclick=function(){hxAuth.linkedin()};
+if(window.HX_AUTH_ERROR)$('hx-msg').textContent=window.HX_AUTH_ERROR;
 $('hx-logout').onclick=function(){hxAuth.logout().then(show)};
 show();board();
 })();
