@@ -1,5 +1,5 @@
 title = "Across 新闻双语播客"
-baseURL = "https://across2025.de5.net/"
+baseURL = "https://goacross.ggff.net/"
 theme = [
   "FixIt",
   "shortcode-docs-bookmark"
