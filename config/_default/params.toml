@@ -113,6 +113,9 @@ instant_page = false
 collection_list = false
 # Whether to enable collection navigation at the end of the post.
 collection_navigation = false
+# Follow me widget in the post TOC sidebar and mobile drawer.
+# Set to a `params.social` platform key to enable (e.g. "github"); empty disables it.
+follow = ""
 # End of post flag.
 end_flag = ""
 
@@ -167,6 +170,37 @@ optimise = false
 # Example: `["no-optimize.jpg", "*.tiff", "images/exclude-*.webp"]`
 black_list = []
 
+# Image watermark configuration.
+# Applied to content images and featured images. Enabling the watermark
+# triggers image processing even when `optimise = false`.
+[image.watermark]
+# Whether to add a watermark to images.
+enable = false
+# Watermark image path relative to `assets`, takes precedence over `text`
+# unless the image shortcode passes `watermark="text"`.
+# A transparent PNG is recommended.
+image = ""
+# Text watermark. Used when `image` is empty, or when an image is rendered with
+# `watermark="text"` in the `image` shortcode.
+text = ""
+# Font path relative to `assets`, required for non-ASCII text such as Chinese.
+# The font must be a TTF or OTF file; font family names are not supported.
+font = ""
+# Position: top-left, top, top-right, left, center, right, bottom-left, bottom, bottom-right.
+position = "bottom-right"
+# Horizontal offset from the image edge in pixels.
+offset_x = 16
+# Vertical offset from the image edge in pixels.
+offset_y = 16
+# Text size in pixels. 0 or negative = auto, about 3% of the image width.
+size = 0
+# Text color in 3- or 6-digit hexadecimal notation.
+color = "#ffffff"
+# Opacity of the image watermark, between 0.0 and 1.0.
+opacity = 0.8
+# Width of the image watermark as a fraction of the image width. 0 = original size.
+scale = 0.15
+
 # Code block wrapper configuration.
 # You can override the global config via Markdown attributes.
 # Example: info string `lang {mode="mac", max_shown_lines=5}` on the code fence.
@@ -216,7 +250,10 @@ boxed = true
 # See: [File Tree](https://fixit.lruihao.cn/docs/content-management/shortcodes/extended/file-tree/)
 [filetree]
 # The expand level of the tree (expand all: -1, collapse all: 0).
-level = 1
+# `level` is a deprecated alias of `expand_level`.
+expand_level = 1
+# The maximum filesystem scan depth for the file-tree shortcode (root = 0).
+max_depth = 10
 # Whether to append a trailing `/` to folder names.
 folder_slash = false
 # List of file or folder names to ignore.
@@ -283,7 +320,7 @@ enable = false
 # Disclaimer type.
 # Available values: ["ai", "repost", "original", "custom"]
 type = "ai"
-# Custom disclaimer content (optional, uses I18n default if empty).
+# Custom disclaimer content in Markdown format (optional, uses I18n default if empty).
 content = ""
 
 # Display a message at the beginning of an article to warn the reader that its content might be expired.
@@ -948,6 +985,10 @@ reverse = false
 # Footer configuration.
 [footer]
 enable = true
+# Whether to show the site brand (logo/avatar and title).
+brand = false
+# Whether to show social links in the footer.
+social = false
 # Whether to show copyright info.
 copyright = true
 # Whether to show the author.
@@ -975,15 +1016,6 @@ icon = "fa-solid fa-heartbeat"
 pre = ""
 # Example: "2021-12-18T16:15:22+08:00"
 value = ""
-
-# Footer lines order.
-# Available values: ["first", 0-5, "last"]
-[footer.order]
-powered = 0
-copyright = 0
-statistics = 0
-visitor = 0
-beian = 0
 
 # Archives page configuration (all pages of posts type).
 [archives]
@@ -1028,6 +1060,24 @@ list = true
 days = 30
 max_count = 10
 
+# Contribution heatmap configuration for the home page and author archive pages.
+[contribution]
+# Whether to show the contribution heatmap.
+enable = true
+# First day of the week.
+# Available values: ["monday", "sunday"]
+first_day_of_week = "sunday"
+# Whether to show contribution statistics (longest/current streak).
+stats = true
+# Metric used to calculate contribution intensity.
+# Available values: ["count", "words", "score"]
+# - count: number of posts per day, using fixed thresholds 1 / 2 / 3-4 / 5+.
+# - words: total words per day, bucketed by the p50/p75/p90 of days with posts.
+# - score: posts + words / 1500, bucketed by the p50/p75/p90 of days with posts.
+metric = "count"
+# Maximum number of years to display, newest first. 0 means all years with posts.
+max_years = 0
+
 # TagCloud configuration for tags page.
 [tag_cloud]
 enable = false
@@ -1046,7 +1096,7 @@ orderby = "name"
 
 # Home page profile.
 [home.profile]
-enable = true
+enable = false
 # Whether to show profile and content only in the first home page.
 only_first_page = false
 # Gravatar email for preferred avatar in home page.
@@ -1056,15 +1106,19 @@ avatar_url = ""
 # Identifier of avatar menu link.
 avatar_menu = ""
 # Title shown in home page (HTML format is supported).
-title = "Across 新闻双语播客"
+title = ""
 # Subtitle shown in home page (HTML format is supported).
-subtitle = "每日精选 NYT The Daily 与 Washington Post The 7：中英双语要点 · 关键原话 · 官方音频"
+subtitle = ""
 # Whether to use typeit animation for subtitle.
 typeit = true
 # Whether to show social links.
 social = true
 # Disclaimer (HTML format is supported).
 disclaimer = ""
+# Whether to show the contribution heatmap inside the home profile.
+contribution = true
+# Whether the home profile fills the first screen height.
+fullscreen = true
 
 # Home page posts.
 [home.posts]
@@ -1073,6 +1127,10 @@ enable = true
 paginate = 6
 # Whether to show featured image preview in home page post list.
 image_preview = true
+# Number of columns for the home post list.
+# Available values: [1, 2]
+# 2 enables the horizontal two-column card layout on extra-large screens (>= 1440px).
+columns = 1
 
 # Social configuration about the author.
 # Custom social links like the following.
@@ -1475,6 +1533,7 @@ header_background_color = ""
 header_background_color_dark = ""
 header_title_font_size = ""
 header_title_font_family = ""
+menu_font_size = ""
 menu_active_color = ""
 menu_active_color_dark = ""
 menu_border_color = ""
@@ -1497,6 +1556,9 @@ single_link_color = ""
 single_link_color_dark = ""
 single_link_hover_color = ""
 single_link_hover_color_dark = ""
+# Contribution Heatmap #
+contribution_color = ""
+contribution_color_dark = ""
 # Table #
 table_background_color = ""
 table_background_color_dark = ""

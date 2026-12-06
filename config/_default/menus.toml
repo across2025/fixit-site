@@ -56,12 +56,3 @@ weight = 3
 
 [main.params]
 icon = "fa-solid fa-tags"
-
-[[main]]
-identifier = "account"
-name = "账户"
-url = "account/"
-title = "登录 / 注册 / 我的成绩"
-weight = 10
-[main.params]
-icon = "fa-solid fa-user"
